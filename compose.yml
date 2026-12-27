@@ -1,0 +1,23 @@
+services:
+  promo-scout:
+    build: .
+    container_name: promo-scout
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data:rw
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+      - FOWNER
+      - DAC_OVERRIDE
+      - CHOWN
+    security_opt:
+      - no-new-privileges:true
